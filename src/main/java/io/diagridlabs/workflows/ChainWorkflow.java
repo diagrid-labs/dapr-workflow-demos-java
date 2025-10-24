@@ -12,14 +12,14 @@ public class ChainWorkflow implements Workflow {
     return ctx -> {
       String input = ctx.getInput(String.class);
       String g1 = ctx
-              .callActivity(GreetingActivity.class.getName(), input, String.class)
-              .await();
+          .callActivity(GreetingActivity.class.getName(), input, String.class)
+          .await();
       String g2 = ctx
-              .callActivity(GreetingActivity.class.getName(), g1, String.class)
-              .await();
+          .callActivity(GreetingActivity.class.getName(), g1, String.class)
+          .await();
       String g3 = ctx
-              .callActivity(GreetingActivity.class.getName(), g2, String.class)
-              .await();
+          .callActivity(GreetingActivity.class.getName(), g2, String.class)
+          .await();
       ctx.complete(g3);
 
     };

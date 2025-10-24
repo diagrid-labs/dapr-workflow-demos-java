@@ -131,7 +131,7 @@ class WorkflowsApplicationTests {
             .statusCode(200).extract().asString();
 
 
-    await().atMost(Duration.ofSeconds(15))
+    await().atMost(Duration.ofSeconds(35))
             .pollDelay(500, TimeUnit.MILLISECONDS)
             .pollInterval(500, TimeUnit.MILLISECONDS)
             .until(() ->  (

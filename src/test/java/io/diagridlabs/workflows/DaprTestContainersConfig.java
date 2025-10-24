@@ -25,10 +25,8 @@ import static io.dapr.testcontainers.DaprContainerConstants.DAPR_VERSION;
 
 @TestConfiguration()
 public class DaprTestContainersConfig {
-
   @Bean
   @ServiceConnection
-
   public DaprContainer daprContainer() {
 
     DockerImageName myDaprImage = DockerImageName.parse("daprio/daprd:"+DAPR_VERSION);
@@ -36,13 +34,8 @@ public class DaprTestContainersConfig {
             .withAppName("workflows")
             .withComponent(new Component("kvstore", "state.in-memory", "v1",
                     Collections.singletonMap("actorStateStore", "true")))
-//  Uncomment if you want to troubleshoot Dapr related problems
-//            .withDaprLogLevel(DaprLogLevel.DEBUG)
-//            .withLogConsumer(outputFrame -> System.out.println(outputFrame.getUtf8String()))
             .withAppPort(8080)
             .withAppHealthCheckPath("/actuator/health")
             .withAppChannelAddress("host.testcontainers.internal");
   }
-
-
 }

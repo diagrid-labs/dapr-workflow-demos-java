@@ -15,7 +15,7 @@ public class ExternalInteractionWorkflow implements Workflow {
   public WorkflowStub create() {
     return ctx -> {
       try {
-        ApprovalEvent ev = ctx.waitForExternalEvent("approval-event", Duration.ofSeconds(10), ApprovalEvent.class).await();
+        ApprovalEvent ev = ctx.waitForExternalEvent("approval-event", Duration.ofSeconds(30), ApprovalEvent.class).await();
         ctx.complete(ev.isApproved() ? "Approved" : "Rejected");
       } catch (TaskCanceledException e) {
         ctx.complete("Timed out");
