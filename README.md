@@ -10,8 +10,33 @@ Demos applications that use the Dapr Workflow building block.
 
 ## Prerequisites
 
-1. JDK 17+ with Maven
-2. A REST client, such as [cURL](https://curl.se/), or [httpie](https://httpie.io/)
+1. Java 21 or newer. Check with `java -version`. The build stops with a clear message on an older JDK. The project includes the Maven Wrapper, `./mvnw`.
+2. Docker. The app starts its Dapr sidecar in containers.
+3. Dapr CLI 1.19.2. If you have an older Dapr, reinstall it:
+   ```
+   dapr uninstall --all
+   dapr init --runtime-version 1.19.2
+   dapr --version
+   ```
+4. A REST client, such as [cURL](https://curl.se/), or [httpie](https://httpie.io/)
+
+## Run the app
+
+Start the app. It starts the Dapr sidecar (daprd, placement and scheduler) in containers for you:
+
+```
+./mvnw spring-boot:test-run
+```
+
+The app listens on `http://localhost:8080`. Each sample below has a matching endpoint:
+
+```
+curl -X POST "http://localhost:8080/chain?name=World"
+curl -X POST "http://localhost:8080/fanout-fanin?cities=Amsterdam&cities=London&cities=New%20York"
+curl -X POST "http://localhost:8080/monitor?counter=0"
+curl -X POST "http://localhost:8080/external"
+curl -X POST "http://localhost:8080/external/event?instanceId=<instance-id>&approve=true"
+```
 
 
 ## Chaining workflow sample
@@ -85,6 +110,40 @@ graph TB
     C -->|"[No / Timeout]"| E
     D --> E
 ```
+
+## Inspect the workflows with the Dapr Dev Dashboard
+
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. Look at the workflows you started in the last step, their activities and their inputs and outputs.
+
+Install it on macOS or Linux:
+
+```sh
+curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh
+```
+
+Or on Windows (PowerShell):
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.ps1 | iex
+```
+
+Start it while the app is running:
+
+```sh
+diagrid-dev-dashboard
+```
+
+It opens your browser at `http://localhost:9090`. If another process already uses port 9090, start it on another port with `diagrid-dev-dashboard --port <port>`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow overview" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow detail" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-light.png">
+</picture>
 
 ## Resources
 
