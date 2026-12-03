@@ -21,16 +21,22 @@ import org.testcontainers.utility.DockerImageName;
 
 import java.util.Collections;
 
-import static io.dapr.testcontainers.DaprContainerConstants.DAPR_VERSION;
-
 @TestConfiguration()
 public class DaprTestContainersConfig {
+
+  // Dapr runtime image tag. CI passes DAPR_IMAGE_TAG; the default is the version in the README.
+  private static final String DAPR_TAG = System.getenv().getOrDefault("DAPR_IMAGE_TAG", "1.19.2");
+
   @Bean
   @ServiceConnection
   public DaprContainer daprContainer() {
 
-    DockerImageName myDaprImage = DockerImageName.parse("daprio/daprd:"+DAPR_VERSION);
-    return new DaprContainer(myDaprImage)
+    return new DaprContainer(DockerImageName.parse("daprio/daprd:" + DAPR_TAG)
+            .asCompatibleSubstituteFor("daprio/daprd:1.19.1"))
+            .withPlacementImage(DockerImageName.parse("daprio/placement:" + DAPR_TAG)
+                    .asCompatibleSubstituteFor("daprio/placement:1.19.1"))
+            .withSchedulerImage(DockerImageName.parse("daprio/scheduler:" + DAPR_TAG)
+                    .asCompatibleSubstituteFor("daprio/scheduler:1.19.1"))
             .withAppName("workflows")
             .withComponent(new Component("kvstore", "state.in-memory", "v1",
                     Collections.singletonMap("actorStateStore", "true")))

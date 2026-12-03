@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      dapr:
+        patterns:
+          - "io.dapr*"
+      spring-boot:
+        patterns:
+          - "org.springframework.boot*"
+      quarkus:
+        patterns:
+          - "io.quarkus*"
+          - "io.quarkiverse*"
+    # Keep the Dapr SDK in step with the daprd image the tests pin (DAPR_IMAGE_TAG, default 1.19.2).
+    # rest-assured is set by hand in pom.xml (Spring Boot 4 does not manage it). Dependabot can
+    # still bump it, so no ignore is needed.
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
