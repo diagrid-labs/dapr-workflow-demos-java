@@ -32,11 +32,11 @@ public class DaprTestContainersConfig {
   public DaprContainer daprContainer() {
 
     return new DaprContainer(DockerImageName.parse("daprio/daprd:" + DAPR_TAG)
-            .asCompatibleSubstituteFor("daprio/daprd:1.19.1"))
+            .asCompatibleSubstituteFor(DaprContainerConstants.DAPR_RUNTIME_IMAGE_TAG))
             .withPlacementImage(DockerImageName.parse("daprio/placement:" + DAPR_TAG)
-                    .asCompatibleSubstituteFor("daprio/placement:1.19.1"))
+                    .asCompatibleSubstituteFor(DaprContainerConstants.DAPR_PLACEMENT_IMAGE_TAG))
             .withSchedulerImage(DockerImageName.parse("daprio/scheduler:" + DAPR_TAG)
-                    .asCompatibleSubstituteFor("daprio/scheduler:1.19.1"))
+                    .asCompatibleSubstituteFor(DaprContainerConstants.DAPR_SCHEDULER_IMAGE_TAG))
             .withAppName("workflows")
             .withComponent(new Component("kvstore", "state.in-memory", "v1",
                     Collections.singletonMap("actorStateStore", "true")))
