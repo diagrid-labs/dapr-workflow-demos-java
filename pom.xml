@@ -28,7 +28,7 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
-		<dapr.version>1.19.1</dapr.version>
+		<dapr.version>1.19.3</dapr.version>
 		<!-- Spring Boot 4 no longer manages rest-assured -->
 		<rest-assured.version>6.0.0</rest-assured.version>
 	</properties>
